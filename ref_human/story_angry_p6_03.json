@@ -1,0 +1,52 @@
+{
+  "recurring_motif": "cold running water from a kitchen tap",
+  "mood_journey": "From fire coiled in the chest toward the body finding the floor again.",
+  "panels": [
+    {
+      "panel": 1,
+      "visual": "Kitchen. The tap running full. Person standing with both hands gripping the counter edge, not under the water. Jaw locked. Chest tight as a fist.",
+      "dialogue": "...",
+      "emotion_beat": "contained_fire",
+      "motion": "Knuckles white on the counter edge. The running tap water ignored. Body rigid."
+    },
+    {
+      "panel": 2,
+      "visual": "Same kitchen. The water still running. One hand has released the counter — hovering in the air. The sound of the water louder now, closer. Throat constricted.",
+      "dialogue": "Why did I say that.",
+      "emotion_beat": "fracture",
+      "motion": "The hovering hand makes a fist, then opens. Fist, open. Doesn't know what to do with it."
+    },
+    {
+      "panel": 3,
+      "visual": "Hands under the cold running tap now. Water flowing over them. Close on the hands — red at the knuckles, slowly returning to normal colour. Jaw starting to unclench.",
+      "dialogue": "...",
+      "emotion_beat": "exhale",
+      "motion": "Turns wrists slowly under the water. Watches the water, not the room. Lets out a long breath."
+    },
+    {
+      "panel": 4,
+      "visual": "Wide shot. The person leaning over the sink, water still running, forehead nearly touching the cupboard above. The running water visible, constant. Shoulders beginning to drop.",
+      "dialogue": "I can't undo it.",
+      "emotion_beat": "cooling",
+      "motion": "Forehead touches the cupboard. Holds that position. Lets the water keep running."
+    },
+    {
+      "panel": 5,
+      "visual": "The tap turned off now. Silence except for the drip. Hands on the edge of the sink, wet, not drying them yet. Chest quieter. Stomach still uneasy but looser.",
+      "dialogue": "...",
+      "emotion_beat": "ground",
+      "motion": "Stands upright. Feet flat on the floor — noticing the floor. Breathes through the nose."
+    },
+    {
+      "panel": 6,
+      "visual": "Person at the kitchen window, hands finally dried on a towel. The tap behind them, still. Outside, ordinary street. Chest open. Jaw loose. The water is gone, the heat is too.",
+      "dialogue": "Okay.",
+      "emotion_beat": "stillness",
+      "motion": "Folds the towel. Sets it down. Stands in the quiet kitchen. Not fixed. But still."
+    }
+  ],
+  "_meta": {
+    "emotion": "angry",
+    "panel_count": 6
+  }
+}

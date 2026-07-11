@@ -1,0 +1,59 @@
+{
+  "recurring_motif": "rough-textured stone staircase",
+  "mood_journey": "grounding - From spiral toward root - the mind slows, the body remembers the floor",
+  "panels": [
+    {
+      "panel": 1,
+      "visual": "A man stands at the base of an old, rough-textured stone staircase, his hands resting on the cold stone steps.",
+      "dialogue": "...",
+      "emotion_beat": "pause",
+      "motion": "He watches his breath steady down to the rhythm of the stairs."
+    },
+    {
+      "panel": 2,
+      "visual": "The staircase spirals upward, its dark wood trim catching the light from behind him, creating shadows.",
+      "dialogue": "...",
+      "emotion_beat": "spiral",
+      "motion": "He turns slightly, feeling the familiar pattern of the step against his bare soles."
+    },
+    {
+      "panel": 3,
+      "visual": "At the top of the staircase, a lone statue of an old woman gazes out over the city, her eyes piercing into space.",
+      "dialogue": "...",
+      "emotion_beat": "peak_noise",
+      "motion": "His gaze follows hers, feeling a sudden tightening in his chest."
+    },
+    {
+      "panel": 4,
+      "visual": "On the landing, he hears footsteps above him coming closer but cannot see who it is, the sound echoing off the walls. rough-textured stone staircase stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "pause",
+      "motion": "His heart races as the shadowy figure nears, making the steps vibrate under his feet."
+    },
+    {
+      "panel": 5,
+      "visual": "Lowered to a bench, he takes deep breaths to calm himself, the air heavy with dust. rough-textured stone staircase stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "breath",
+      "motion": "Using the bench, he rests his head on his knees, letting his breath slow."
+    },
+    {
+      "panel": 6,
+      "visual": "Facing the wall, he feels a sense of solid ground beneath him, his back pressed against the cold brick. rough-textured stone staircase stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "root",
+      "motion": "With each breath, the familiar sensation of being grounded sinks deeper into his awareness."
+    },
+    {
+      "panel": 7,
+      "visual": "In the dim room, sunlight filters through the window, casting long shadows across the furniture.",
+      "dialogue": "...",
+      "emotion_beat": "present",
+      "motion": "The room remains, the sounds fade, yet he is rooted, focused solely on the present moment."
+    }
+  ],
+  "_meta": {
+    "emotion": "anxious",
+    "panel_count": 7
+  }
+}

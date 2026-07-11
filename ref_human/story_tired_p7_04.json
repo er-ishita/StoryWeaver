@@ -1,0 +1,59 @@
+{
+  "recurring_motif": "soft, warm light",
+  "mood_journey": "relaxing — From bone-deep drag toward rest — permission to stop, body softening into tomorrow",
+  "panels": [
+    {
+      "panel": 1,
+      "visual": "A man sits hunched over an open door, his head buried in a book. The room casts a golden glow from candles placed atop the mantelpiece. soft, warm light stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "drain",
+      "motion": "He leans his back against the wall, his posture becoming heavier as he loses track of time."
+    },
+    {
+      "panel": 2,
+      "visual": "The same man lies face-up on the plush sofa, a half-read novel tucked under his chin. A faint wind blows around him. soft, warm light stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "drain",
+      "motion": "His eyes slowly slide shut, weight settling across his chest like a heavy blanket of exhaustion."
+    },
+    {
+      "panel": 3,
+      "visual": "In slow-motion, the man rolls onto his side, one arm stretching out towards the soft edges of the nightstand. His fingers reach for the remote control without fully opening them.",
+      "dialogue": "...",
+      "emotion_beat": "surrender",
+      "motion": "Leather arms fold gently forward, hands closing softly at the edge of the mattress, allowing muscles to release their grip."
+    },
+    {
+      "panel": 4,
+      "visual": "Soft morning sunlight streams in through the open curtains. Sunlight flickers across blankets and pillows, casting silhouettes of shapes that seem familiar but not quite right.",
+      "dialogue": "...",
+      "emotion_beat": "softness",
+      "motion": "Lips part slightly with a slight smile, feeling the warmth of the air on his face as it becomes clear the day will pass unnoticed."
+    },
+    {
+      "panel": 5,
+      "visual": "The man lies stretched out full length on the bed, the sheets drawn up around him. A small wooden table next to him holds a few crumbs of breakfast left untouched. soft, warm light stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "drift",
+      "motion": "One hand slides up to cover his eyes, letting go of the remnants of sleepiness while allowing thoughts of tomorrow slip away from him."
+    },
+    {
+      "panel": 6,
+      "visual": "The room bathes in gentle morning light. Soft shadows outline the furniture, casting the man’s silhouette almost indistinctly into the frame.",
+      "dialogue": "...",
+      "emotion_beat": "quiet_rest",
+      "motion": "With a slight sigh, he closes his eyes again, breathing deeply as the world slows down, giving way to the first moments of fresh awakening."
+    },
+    {
+      "panel": 7,
+      "visual": "Morning sunlight floods the room. Light touches his cheeks, his hair, the tips of his toes; he smiles weakly at nothing in particular.",
+      "dialogue": "...",
+      "emotion_beat": "renewal",
+      "motion": "Gentle exhale, relaxed, feeling the sun and light as a friend, ready to embrace the new day."
+    }
+  ],
+  "_meta": {
+    "emotion": "tired",
+    "panel_count": 7
+  }
+}

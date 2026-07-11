@@ -1,0 +1,59 @@
+{
+  "recurring_motif": "candle flame",
+  "mood_journey": "from sadness to a tiny flicker of hope",
+  "panels": [
+    {
+      "panel": 1,
+      "visual": "A shadowy figure holding an unlit candle, its wick barely visible.",
+      "dialogue": "...",
+      "emotion_beat": "sigh",
+      "motion": "The figure drops to their knees, tears tracing down cheeks."
+    },
+    {
+      "panel": 2,
+      "visual": "The same figure leaning against a wall, fingers fumbling at a lighter. candle flame stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "tearful",
+      "motion": "Gripping the lighter tightly, lips pressed into thin lines."
+    },
+    {
+      "panel": 3,
+      "visual": "A lone candle sitting alone on a table, smoke curling slowly upwards.",
+      "dialogue": "...",
+      "emotion_beat": "still",
+      "motion": "The figure watches the slow burning flame, chin resting on hands."
+    },
+    {
+      "panel": 4,
+      "visual": "Candlelight glimmers off a vase, casting a warm light on shattered fragments on the floor.",
+      "dialogue": "...",
+      "emotion_beat": "faint_warmth",
+      "motion": "Hands cradle a single, undamaged porcelain piece, eyes half-closed in slight focus."
+    },
+    {
+      "panel": 5,
+      "visual": "A small, untouched candle placed near an old photo album.",
+      "dialogue": "...",
+      "emotion_beat": "tentative_light",
+      "motion": "Fingers brush over the edges of the album, finding a faded photograph."
+    },
+    {
+      "panel": 6,
+      "visual": "Two fingers gently trace a line on the glass frame around the photo. candle flame stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "soft_openness",
+      "motion": "Nose tucks slightly under the nose, mouth curving into a slight smile."
+    },
+    {
+      "panel": 7,
+      "visual": "Candlelight bathes the face of the open photo, capturing a past moment of joy.",
+      "dialogue": "...",
+      "emotion_beat": "quiet_hope",
+      "motion": "Smiling softly, breathing deeply, feeling a warmth spread through them."
+    }
+  ],
+  "_meta": {
+    "emotion": "sad",
+    "panel_count": 7
+  }
+}

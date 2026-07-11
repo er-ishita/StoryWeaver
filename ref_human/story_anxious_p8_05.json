@@ -1,0 +1,66 @@
+{
+  "recurring_motif": "rough-textured stone steps, bare feet, focused hand",
+  "mood_journey": "grounding transition from spiral to present moment",
+  "panels": [
+    {
+      "panel": 1,
+      "visual": "A person stands at the top of a winding stone staircase, their hands gripping each step tightly, the texture of the stones gritty against their palms.",
+      "dialogue": "...",
+      "emotion_beat": "dread",
+      "motion": "The individual’s gaze flickers nervously between the staircase below and their reflection, feeling increasingly unsettled."
+    },
+    {
+      "panel": 2,
+      "visual": "The same person continues down the winding staircase, their breaths quickening slightly as they descend further into the dark space, shadows forming indistinct shapes around them. rough-textured stone steps, bare feet, focused hand stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "dread",
+      "motion": "Their fingers clutch harder to the cold, solid rock, teeth biting together, heart hammering against chest like an unwanted guest."
+    },
+    {
+      "panel": 3,
+      "visual": "At the bottom of the staircase, the figure stands still amidst the dim light cast by emergency lights, their eyes scanning the surrounding darkness cautiously, breathing deeply while trying to regain composure. rough-textured stone steps, bare feet, focused hand stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "peak_noise",
+      "motion": "The room suddenly echoes with an unsettling noise—a faint creaking sound from somewhere far off, but the protagonist remains alert, hands trembling visibly."
+    },
+    {
+      "panel": 4,
+      "visual": "With a sigh, the person turns back towards the entrance, stepping backward up the staircase as though it might crumble under their weight, yet feeling strangely lighter, almost floating without anchoring ground. rough-textured stone steps, bare feet, focused hand stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "pause",
+      "motion": "The protagonist’s gaze wanders, searching for reassurance before taking another small step outwards, moving as though carried by unseen currents instead of will alone."
+    },
+    {
+      "panel": 5,
+      "visual": "The climber returns to the midpoint of the steps, her breaths steadier now, eyes tracking the rhythm of her descent as she focuses on not falling again, a sense of calm settling over her despite lingering unease.",
+      "dialogue": "...",
+      "emotion_beat": "pause",
+      "motion": "Her movements become more controlled, her breathing slow and even, her face tautened in tension but not panical, as if finding a new balance within herself."
+    },
+    {
+      "panel": 6,
+      "visual": "She pauses momentarily, her hand resting on the rough stone surface behind her as if seeking comfort, then extends it forward to steady herself, a deep breath filling her lungs with air.",
+      "dialogue": "...",
+      "emotion_beat": "breath",
+      "motion": "Her fingers curl around the stone, digging in gently to anchor herself while focusing on her heartbeat, noticing how its pace slows as she reestablishes contact with the concrete."
+    },
+    {
+      "panel": 7,
+      "visual": "Finally, with the last few steps climbed, the climber finds the safety of flat ground outside the building’s perimeter, arms crossed protectively across her chest, a silent mantra repeating inwardly, “I’m grounded.”",
+      "dialogue": "...",
+      "emotion_beat": "root",
+      "motion": "With a slight smile playing at the corners of her mouth, she nods to affirm her newfound state, feeling anchored and safe—calmer than she had felt all day."
+    },
+    {
+      "panel": 8,
+      "visual": "She steps onto the soft grass near the edge of the property, her entire body relaxed except for the subtle tension in her muscles, which feels less oppressive with the change in terrain.",
+      "dialogue": "...",
+      "emotion_beat": "present",
+      "motion": "She looks out, letting go of any remaining tension, closing her eyes briefly, and takes a final deep breath, savoring the peace that finally allows her to breathe easily once more."
+    }
+  ],
+  "_meta": {
+    "emotion": "anxious",
+    "panel_count": 8
+  }
+}

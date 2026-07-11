@@ -1,0 +1,66 @@
+{
+  "recurring_motif": "ceramic cup",
+  "mood_journey": "from heaviness towards quiet hope",
+  "panels": [
+    {
+      "panel": 1,
+      "visual": "A dimly lit room where shadows dance, casting an eerie pattern on the wall. ceramic cup stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "dark",
+      "motion": "Sheaves of papers flutter to the floor, each one whispering secrets"
+    },
+    {
+      "panel": 2,
+      "visual": "Dark, shadowy corners everywhere, barely containing the light from a solitary lamp post. ceramic cup stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "solitary",
+      "motion": "Her fingers curl into tight fists against her stomach, feeling lost and alone"
+    },
+    {
+      "panel": 3,
+      "visual": "An old wooden table in the corner under a pale moonlight, the surface dampened by the night air. ceramic cup stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "still",
+      "motion": "Heavily laden books topple off shelves, falling silently to the ground like tiny ghosts"
+    },
+    {
+      "panel": 4,
+      "visual": "A small, unassuming cup sits untouched at the edge of the worn-out wooden table, holding a single droplet of water.",
+      "dialogue": "...",
+      "emotion_beat": "faint_warmth",
+      "motion": "Silent tears roll down her cheeks, finding their way onto the cold stone"
+    },
+    {
+      "panel": 5,
+      "visual": "Moonlight seeps through cracks in the ceiling, illuminating an almost invisible crack in the window pane. ceramic cup stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "warm",
+      "motion": "With trembling hands, she reaches out to touch the fragile object in her lap, her heart heavy with sorrow"
+    },
+    {
+      "panel": 6,
+      "visual": "A single flower petal, delicate and slightly wilted, floating gently on the rim of the little cup.",
+      "dialogue": "...",
+      "emotion_beat": "tentative_light",
+      "motion": "It’s here! The reminder of life—so small yet so precious."
+    },
+    {
+      "panel": 7,
+      "visual": "The cup, with its flower, nestled among other broken things that have found some peace together.",
+      "dialogue": "...",
+      "emotion_beat": "soft_openness",
+      "motion": "She takes a deep breath, inhaling the faint fragrance mixed with dust and despair, feeling closer to a new beginning"
+    },
+    {
+      "panel": 8,
+      "visual": "In the fading light, the flower stands tall against the darkness, the cup intact as a symbol of resilience.",
+      "dialogue": "...",
+      "emotion_beat": "quiet_hope",
+      "motion": "With a smile that pierces through the night, she realizes that even when everything feels broken, there is always a glimmer left behind."
+    }
+  ],
+  "_meta": {
+    "emotion": "sad",
+    "panel_count": 8
+  }
+}

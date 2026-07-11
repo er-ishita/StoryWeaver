@@ -1,0 +1,38 @@
+{
+  "recurring_motif": "water droplets",
+  "mood_journey": "calming — From contained fire toward stillness — anger is valid, the body finds ground",
+  "panels": [
+    {
+      "panel": 1,
+      "visual": "A red-hot iron pot, smoke rising, its lid slightly open, drops falling into it. water droplets stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "fracture",
+      "motion": "She squints her eyes, narrowing focus to keep control, then lets out a sigh."
+    },
+    {
+      "panel": 2,
+      "visual": "An overturned watering can, small droplets splashing against the cracked flower pot below it.",
+      "dialogue": "...",
+      "emotion_beat": "fracture",
+      "motion": "He clenches his fists, jaw tight; sweat beads form on his temples and back of neck."
+    },
+    {
+      "panel": 3,
+      "visual": "Cold water flowing from a tap, droplets hitting a metal drain grate, reflecting light.",
+      "dialogue": "...",
+      "emotion_beat": "cooling",
+      "motion": "Her heart thuds steadily, arms at her sides, fingers drumming softly on cool tile floor."
+    },
+    {
+      "panel": 4,
+      "visual": "A calm room, a few closed windows, a soft breeze blowing through the air conditioner vent. water droplets stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "ground",
+      "motion": "His chest heaves once, slow inhalations matching his deep exhalation, hand resting on wall."
+    }
+  ],
+  "_meta": {
+    "emotion": "angry",
+    "panel_count": 4
+  }
+}

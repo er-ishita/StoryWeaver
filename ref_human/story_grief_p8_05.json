@@ -1,0 +1,66 @@
+{
+  "recurring_motif": "chair with chipped cup",
+  "mood_journey": "tender continuance — From the shape of absence toward carrying — grief continues, so does the person",
+  "panels": [
+    {
+      "panel": 1,
+      "visual": "A worn wooden chair with a chipped white mug sitting on an old stone table.",
+      "dialogue": "...",
+      "emotion_beat": "sorrowful",
+      "motion": "She runs her hand over the rough wood, tracing where the chipped mug had sat."
+    },
+    {
+      "panel": 2,
+      "visual": "Empty chair, back facing the viewer, surrounded by scattered papers and half-eaten food.",
+      "dialogue": "...",
+      "emotion_beat": "voidish",
+      "motion": "He sits hunched forward, his face shadowed by the dim light from a broken ceiling fan."
+    },
+    {
+      "panel": 3,
+      "visual": "An old armchair rocking slightly, its occupant’s reflection showing signs of distress in the glass pane behind them.",
+      "dialogue": "...",
+      "emotion_beat": "astringent",
+      "motion": "Her chest heaves as she gazes at the flickering candlelight, her movements slow and deliberate."
+    },
+    {
+      "panel": 4,
+      "visual": "The same chair, chair’s back against the wall, a picture frame containing their former love, a family photo album open.",
+      "dialogue": "...",
+      "emotion_beat": "nostalgic",
+      "motion": "His fingers run across the leather cushion, each touch bringing a twinge of familiar pain to the surface of his skin."
+    },
+    {
+      "panel": 5,
+      "visual": "A corner of the chair overturned, debris scattered, while the sun sets outside, casting long shadows.",
+      "dialogue": "...",
+      "emotion_beat": "anguished",
+      "motion": "She leans wearily against the wall, tears silently streaming down her cheeks, her eyes locked onto the fading light outside."
+    },
+    {
+      "panel": 6,
+      "visual": "The armchair propped against another wall, arms resting on its sides, a sense of resilience radiating from the image.",
+      "dialogue": "...",
+      "emotion_beat": "stoic",
+      "motion": "He stands straighter, leaning into the chair with a firm grip, the chair adjusting with him as a silent witness to his strength."
+    },
+    {
+      "panel": 7,
+      "visual": "The room quiet, just him and the chair, the night settling around them but with a new kind of peace enveloping.",
+      "dialogue": "...",
+      "emotion_beat": "persevering",
+      "motion": "Gently, he strokes the back of the chair, acknowledging each line carved into its history; it is part of him now."
+    },
+    {
+      "panel": 8,
+      "visual": "Night falls completely, the moon above the city lights reflecting off the chair in the last remaining beam of sunlight.",
+      "dialogue": "...",
+      "emotion_beat": "enduring",
+      "motion": "With a final lingering look, he steps out, leaving the chair as he did when they first met, but now it holds the weight of his own resilience."
+    }
+  ],
+  "_meta": {
+    "emotion": "grief",
+    "panel_count": 8
+  }
+}

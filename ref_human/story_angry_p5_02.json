@@ -1,0 +1,45 @@
+{
+  "recurring_motif": "cold countertop",
+  "mood_journey": "calming — From contained fire toward stillness",
+  "panels": [
+    {
+      "panel": 1,
+      "visual": "A man clenches his fists tightly on a cold granite countertop.",
+      "dialogue": "...",
+      "emotion_beat": "strain",
+      "motion": "He shifts his weight, his arms and chest grow heavy from tension."
+    },
+    {
+      "panel": 2,
+      "visual": "His face contorts under pressure, sweat beads form along his temple line. cold countertop stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "fracture",
+      "motion": "He clutches his forehead, feeling the sharp pain through his fingers."
+    },
+    {
+      "panel": 3,
+      "visual": "With each breath, he lowers his grip, placing both palms softly on the counter. cold countertop stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "exhale",
+      "motion": "He takes slow deep breaths, letting out a long sigh as he relaxes into it."
+    },
+    {
+      "panel": 4,
+      "visual": "A breeze caresses the countertop, its cold air invigorating the room.",
+      "dialogue": "...",
+      "emotion_beat": "cooling",
+      "motion": "He feels the cool skin against his palms, grounding him further."
+    },
+    {
+      "panel": 5,
+      "visual": "Relaxed, the man leans back, eyes closed against the cool touch of the countertop.",
+      "dialogue": "...",
+      "emotion_beat": "ground",
+      "motion": "He opens them slowly, breathing deeply, finding a place of peace"
+    }
+  ],
+  "_meta": {
+    "emotion": "angry",
+    "panel_count": 5
+  }
+}

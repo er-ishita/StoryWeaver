@@ -1,0 +1,45 @@
+{
+  "recurring_motif": "ceramic cup",
+  "mood_journey": "from deep sadness to a slight warming",
+  "panels": [
+    {
+      "panel": 1,
+      "visual": "A shadowy room bathed in dim light; a small, cracked ceramic cup stands lonely by an overturned vase.",
+      "dialogue": "...",
+      "emotion_beat": "sunk",
+      "motion": "She picks up the cracked cup, her fingers tremble as she examines it."
+    },
+    {
+      "panel": 2,
+      "visual": "She sits alone at the window sill, cup in hand; moonlight filters through the cracks, casting eerie shadows.",
+      "dialogue": "...",
+      "emotion_beat": "still",
+      "motion": "Her breath is shallow, exhaled slowly, filling the silent air around her."
+    },
+    {
+      "panel": 3,
+      "visual": "Gentle rays illuminate the cracked surface of the cup; a tiny flower sprouts from a crack, its petals trembling softly.",
+      "dialogue": "...",
+      "emotion_beat": "faint_warmth",
+      "motion": "She smiles weakly, eyes glistening, though there’s little light to reflect it back."
+    },
+    {
+      "panel": 4,
+      "visual": "A sliver of moonlight dances across the cracked cup, casting delicate patterns—like a child tracing them with long-forgotten crayons.",
+      "dialogue": "...",
+      "emotion_beat": "tentative_light",
+      "motion": "She looks over her shoulder hesitantly, the tension leaving her muscles gradually."
+    },
+    {
+      "panel": 5,
+      "visual": "Moonlight has spread across the room, dancing on surfaces; the small flower has bloomed fully, radiating its beauty under soft silver hues. ceramic cup stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "soft_openness",
+      "motion": "Relief washes over her face, her smile growing broader."
+    }
+  ],
+  "_meta": {
+    "emotion": "sad",
+    "panel_count": 5
+  }
+}

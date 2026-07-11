@@ -1,0 +1,66 @@
+{
+  "recurring_motif": "cold stone countertop",
+  "mood_journey": "calming — From contained fire toward stillness — anger is validated but resolved.",
+  "panels": [
+    {
+      "panel": 1,
+      "visual": "A heated man slamming his fist on a marble countertop, steam rising from his hand.",
+      "dialogue": "...",
+      "emotion_beat": "flare",
+      "motion": "He clenches his jaw, pressing his feet into the ground, trying to control the boiling rage."
+    },
+    {
+      "panel": 2,
+      "visual": "The same man pacing back and forth, fists planted at his sides, sweat beading on his forehead. cold stone countertop stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "flare",
+      "motion": "His breathing quickens; he holds out one hand, palm up, like offering it to cool himself off."
+    },
+    {
+      "panel": 3,
+      "visual": "On a cold stone countertop, his fingers curling over a small plant pot, the roots soaking cold water.",
+      "dialogue": "...",
+      "emotion_beat": "fracture",
+      "motion": "His breaths grow deeper, chest heavy, feeling like they're coming from his core rather than lungs."
+    },
+    {
+      "panel": 4,
+      "visual": "He leans against the counter, head bowed slightly, looking down at his hands which shake. cold stone countertop stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "exhale",
+      "motion": "Leaning closer, he lets out a deep breath that echoes around him, arms spread wide like wings."
+    },
+    {
+      "panel": 5,
+      "visual": "Man resting his elbows on the countertop, face turned away from others, a faint smile playing on his lips.",
+      "dialogue": "...",
+      "emotion_beat": "exhale",
+      "motion": "Gently, he closes his eyes, the tension slowly draining from his body, leaving behind just relief."
+    },
+    {
+      "panel": 6,
+      "visual": "View of the countertop where a plant stands, its leaves rustling gently under the evening breeze.",
+      "dialogue": "...",
+      "emotion_beat": "cooling",
+      "motion": "In the background, shadows of people move past, indifferent to his new calm demeanor."
+    },
+    {
+      "panel": 7,
+      "visual": "The man sits, legs crossed, hands clasped together, chin tucked towards his chest. cold stone countertop stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "ground",
+      "motion": "He settles in, his thoughts quieted, finding peace amidst the chaos of the day."
+    },
+    {
+      "panel": 8,
+      "visual": "A nightcap bottle, half full, sitting on a coaster next to a warm blanket. cold stone countertop stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "stillness",
+      "motion": "Finally alone, he leans into the comfort of his surroundings, a slight nod of acceptance."
+    }
+  ],
+  "_meta": {
+    "emotion": "angry",
+    "panel_count": 8
+  }
+}

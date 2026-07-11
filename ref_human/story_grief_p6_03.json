@@ -1,0 +1,52 @@
+{
+  "recurring_motif": "an orange dog bowl on the kitchen floor",
+  "mood_journey": "From the shape of absence toward carrying what was loved into the continuing day.",
+  "panels": [
+    {
+      "panel": 1,
+      "visual": "Kitchen floor, morning. The orange dog bowl sits where it has always sat, half-full of water. No dog. The absence a presence. Chest hollow.",
+      "dialogue": "...",
+      "emotion_beat": "absence",
+      "motion": "Person walks past. Stops. Does not move the orange dog bowl. Cannot yet."
+    },
+    {
+      "panel": 2,
+      "visual": "Living room. The leash still on the hook by the door. The orange dog bowl visible through the doorway behind. Throat tight. Eyes not wet yet, but close.",
+      "dialogue": "I should put that away.",
+      "emotion_beat": "ache",
+      "motion": "Reaches toward the leash. Hand stops. Does not take it. Returns to side."
+    },
+    {
+      "panel": 3,
+      "visual": "Kitchen. The person seated on the floor beside the orange dog bowl. Not doing anything. Just beside it. Stomach tight, the particular weight of remembering.",
+      "dialogue": "You liked the cold water.",
+      "emotion_beat": "memory",
+      "motion": "Sits cross-legged beside the bowl. One hand resting near it, not touching. Stays."
+    },
+    {
+      "panel": 4,
+      "visual": "Still on the floor. The orange dog bowl close. A friend's text glowing on the phone nearby: 'Thinking of you.' Chest cracked open but not collapsing. Held.",
+      "dialogue": "...",
+      "emotion_beat": "held",
+      "motion": "Does not reply yet. Holds the phone. Lets the message exist. Breathes."
+    },
+    {
+      "panel": 5,
+      "visual": "Later. Person standing at the counter making tea. The orange dog bowl still on the floor behind them. Not moved. Life moving around it. Shoulders softer than this morning.",
+      "dialogue": "...",
+      "emotion_beat": "continuance",
+      "motion": "Makes tea. Moves carefully around the bowl. Does not pretend it isn't there."
+    },
+    {
+      "panel": 6,
+      "visual": "Evening. Kitchen lamp on. The orange dog bowl on the floor, unchanged. Person at the table, mug in hand. Both things true in the same room. Breath steadier. Eyes still soft.",
+      "dialogue": "Still here.",
+      "emotion_beat": "carried_forward",
+      "motion": "Looks at the bowl. Looks away. Takes a sip. Stays in the room with both things."
+    }
+  ],
+  "_meta": {
+    "emotion": "grief",
+    "panel_count": 6
+  }
+}

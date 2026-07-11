@@ -1,0 +1,59 @@
+{
+  "recurring_motif": "open window",
+  "mood_journey": "calming — From contained fire toward stillness — anger is validated, the body finds ground",
+  "panels": [
+    {
+      "panel": 1,
+      "visual": "A person sitting at a desk, furiously typing on a laptop while a nearby open window lets in cool air.",
+      "dialogue": "...",
+      "emotion_beat": "anger",
+      "motion": "Leans forward slightly to focus more intently on their work, hand resting on lap."
+    },
+    {
+      "panel": 2,
+      "visual": "Person standing up, arms folded against the cool breeze from the open window.",
+      "dialogue": "...",
+      "emotion_beat": "confusion",
+      "motion": "Shakes head gently, breathing out sharply, feeling tension leave their muscles."
+    },
+    {
+      "panel": 3,
+      "visual": "Close-up of a broken vase in the room's corner, a shard lying on the floor. open window stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "fracture",
+      "motion": "Takes off jacket sleeves, pressing down and clenching fist as they stare at the broken vase."
+    },
+    {
+      "panel": 4,
+      "visual": "Another side view of the person standing near the open window, looking visibly frustrated.",
+      "dialogue": "...",
+      "emotion_beat": "exhale",
+      "motion": "Gazes out the window, letting out a deep breath as they close their eyes briefly, face relaxed."
+    },
+    {
+      "panel": 5,
+      "visual": "The individual steps back, touching their forehead and chin as they consider their options. open window stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "cooling",
+      "motion": "Fingers rest on forehead for a moment before shaking it off, moving towards a cooler spot in the room."
+    },
+    {
+      "panel": 6,
+      "visual": "Side profile of the person sitting closer to the wall, leaning forward with a closed mouth. open window stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "ground",
+      "motion": "Rests elbows on knees, fingers playing with thin strands of hair between their thumb and index finger."
+    },
+    {
+      "panel": 7,
+      "visual": "A soft smile appearing as the person takes a few more deep breaths and looks out the open window.",
+      "dialogue": "...",
+      "emotion_beat": "stillness",
+      "motion": "Nodding lightly, finally taking in some fresh air, body completely relaxed and at peace."
+    }
+  ],
+  "_meta": {
+    "emotion": "angry",
+    "panel_count": 7
+  }
+}

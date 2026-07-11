@@ -1,0 +1,66 @@
+{
+  "recurring_motif": "pillow, warm evening light",
+  "mood_journey": "relaxing — From bone-deep fatigue towards resting ease.",
+  "panels": [
+    {
+      "panel": 1,
+      "visual": "A man sits slumped on the couch, eyes heavy, blankets crumpled around him. The room is dimly lit by an orange lamp casting gentle shadows across the space, one corner showing a fluffy pillow peeking out from under its covers.",
+      "dialogue": "...",
+      "emotion_beat": "drain",
+      "motion": "He slowly lowers his head onto the pillow, breathing heavily"
+    },
+    {
+      "panel": 2,
+      "visual": "Man sprawled on the sofa, arms spread wide open. A large window lets in soft twilight light; it has shifted slightly, revealing more pillow.",
+      "dialogue": "...",
+      "emotion_beat": "drag",
+      "motion": "His fingers tighten and loosen like he’s trying to hold back a wave of weariness"
+    },
+    {
+      "panel": 3,
+      "visual": "Man on his side, half-cradled by the blanket and pillow. The air seems to sigh gently, reflecting his exhausted self.",
+      "dialogue": "...",
+      "emotion_beat": "surrender",
+      "motion": "Head tilts back and forth, weightless as if he could float away if let go"
+    },
+    {
+      "panel": 4,
+      "visual": "Blanket pulled up, pillow peeking out. Light shifts to softer hues, almost like clouds moving in the sky.",
+      "dialogue": "...",
+      "emotion_beat": "softness",
+      "motion": "He exhales deeply, feeling the cool air move over his skin, bringing comfort"
+    },
+    {
+      "panel": 5,
+      "visual": "Body fully collapsed against the cushions, hand lightly clutching a remote control.",
+      "dialogue": "...",
+      "emotion_beat": "softness",
+      "motion": "Lips twitch upwards, smile ghosting his face at the familiar warmth"
+    },
+    {
+      "panel": 6,
+      "visual": "Backside of the couch visible, man partially obscured by blankets and pillows. Soft morning light peeks in through an opened window, creating a hazy atmosphere.",
+      "dialogue": "...",
+      "emotion_beat": "drift",
+      "motion": "Relaxed into the moment, body sinking further into the cushioned embrace of the couch"
+    },
+    {
+      "panel": 7,
+      "visual": "Couch with the man still asleep but now less tense. Morning sun filters through, making patterns dance across the floor. pillow, warm evening light stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "quiet_rest",
+      "motion": "Jaw relaxes, breathing becomes deeper and steadier, body returning to normalcy"
+    },
+    {
+      "panel": 8,
+      "visual": "Morning light illuminates the man sleeping peacefully, blankets pooled around him. There’s a hint of hope in the air, even though tomorrow comes with its own demands.",
+      "dialogue": "...",
+      "emotion_beat": "renewal",
+      "motion": "Nose scrunches up, mouth turns up just a little bit in anticipation of the coming day’s activities, lighter than before"
+    }
+  ],
+  "_meta": {
+    "emotion": "tired",
+    "panel_count": 8
+  }
+}

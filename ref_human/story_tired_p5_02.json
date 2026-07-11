@@ -1,0 +1,45 @@
+{
+  "recurring_motif": "folded blanket",
+  "mood_journey": "relaxing — From bone-deep drag toward rest — permission to stop, body softening",
+  "panels": [
+    {
+      "panel": 1,
+      "visual": "A weary figure sits propped against a couch, blankets crumpled at their feet, eyes half-closed under heavy lids.",
+      "dialogue": "...",
+      "emotion_beat": "nervousness",
+      "motion": "leans forward, hand reaching out to adjust the blanket, fingers brushing over it gently."
+    },
+    {
+      "panel": 2,
+      "visual": "The figure sinks lower into the cushions, arms spread wide like they’re embracing the world’s end, face relaxed but lips slightly parted. folded blanket stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "surrender",
+      "motion": "curls further into the embrace of the sofa, head tilting back to rest heavily against one armrest."
+    },
+    {
+      "panel": 3,
+      "visual": "Blanket pools over them, its warmth grounding, the room dimly lit by the last rays of twilight.",
+      "dialogue": "...",
+      "emotion_beat": "softness",
+      "motion": "shudders slightly as a cool breeze stirs the blankets, feeling their edges curl up, seeking protection from the night air."
+    },
+    {
+      "panel": 4,
+      "visual": "The blanket covers them almost entirely, an impermeable layer over a life drained of energy.",
+      "dialogue": "...",
+      "emotion_beat": "drift",
+      "motion": "lips barely moving, mouth forming a silent sigh as exhaustion takes hold, breathing becoming deeper and slower."
+    },
+    {
+      "panel": 5,
+      "visual": "Silent, the room feels weightless as though tomorrow might come never again. folded blanket stays in view.",
+      "dialogue": "...",
+      "emotion_beat": "quiet_rest",
+      "motion": "face melts into a deep sleep, hands curled into fists, palms pressing lightly onto the blanket beneath."
+    }
+  ],
+  "_meta": {
+    "emotion": "tired",
+    "panel_count": 5
+  }
+}

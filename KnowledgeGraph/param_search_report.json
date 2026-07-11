@@ -1,0 +1,949 @@
+{
+  "total_experiments": 60,
+  "best_params": {
+    "TEMPERATURE": 0.9,
+    "TOP_P": 0.7,
+    "REPETITION_PENALTY": 1.1,
+    "MAX_TOKENS_PER_PANEL": 160
+  },
+  "sensitivity": {
+    "TEMPERATURE": {
+      "spearman_r": -0.1334,
+      "p_value": 0.3094,
+      "impact": "low",
+      "direction": "negative",
+      "meaning": "Temperature has minimal impact on quality"
+    },
+    "TOP_P": {
+      "spearman_r": -0.23,
+      "p_value": 0.077,
+      "impact": "low",
+      "direction": "negative",
+      "meaning": "Top-p has minimal impact"
+    },
+    "REPETITION_PENALTY": {
+      "spearman_r": -0.7853,
+      "p_value": 0.0,
+      "impact": "high",
+      "direction": "negative",
+      "meaning": "Less repetition penalty works better"
+    },
+    "MAX_TOKENS_PER_PANEL": {
+      "spearman_r": 0.0377,
+      "p_value": 0.775,
+      "impact": "low",
+      "direction": "positive",
+      "meaning": "Token budget has minimal impact"
+    }
+  },
+  "per_emotion_best": {
+    "sad": {
+      "best_combo": {
+        "TEMPERATURE": 0.5,
+        "TOP_P": 0.95,
+        "REPETITION_PENALTY": 1.1,
+        "MAX_TOKENS_PER_PANEL": 250
+      },
+      "composite": 92.8,
+      "rule_pass": 88.0,
+      "hallu_rate": 0.0
+    },
+    "angry": {
+      "best_combo": {
+        "TEMPERATURE": 0.6,
+        "TOP_P": 0.9,
+        "REPETITION_PENALTY": 1.0,
+        "MAX_TOKENS_PER_PANEL": 160
+      },
+      "composite": 52.8,
+      "rule_pass": 48.0,
+      "hallu_rate": 40.0
+    },
+    "tired": {
+      "best_combo": {
+        "TEMPERATURE": 0.55,
+        "TOP_P": 0.88,
+        "REPETITION_PENALTY": 1.2,
+        "MAX_TOKENS_PER_PANEL": 220
+      },
+      "composite": 68.0,
+      "rule_pass": 60.0,
+      "hallu_rate": 20.0
+    },
+    "happy": {
+      "best_combo": {
+        "TEMPERATURE": 0.5,
+        "TOP_P": 0.95,
+        "REPETITION_PENALTY": 1.1,
+        "MAX_TOKENS_PER_PANEL": 160
+      },
+      "composite": 58.4,
+      "rule_pass": 44.0,
+      "hallu_rate": 20.0
+    },
+    "anxious": {
+      "best_combo": {
+        "TEMPERATURE": 1.0,
+        "TOP_P": 0.7,
+        "REPETITION_PENALTY": 1.1,
+        "MAX_TOKENS_PER_PANEL": 100
+      },
+      "composite": 92.8,
+      "rule_pass": 88.0,
+      "hallu_rate": 0.0
+    },
+    "grief": {
+      "best_combo": {
+        "TEMPERATURE": 0.95,
+        "TOP_P": 0.7,
+        "REPETITION_PENALTY": 1.05,
+        "MAX_TOKENS_PER_PANEL": 180
+      },
+      "composite": 82.4,
+      "rule_pass": 84.0,
+      "hallu_rate": 20.0
+    }
+  },
+  "all_results": [
+    {
+      "combo": {
+        "TEMPERATURE": 0.9,
+        "TOP_P": 0.7,
+        "REPETITION_PENALTY": 1.05,
+        "MAX_TOKENS_PER_PANEL": 160
+      },
+      "emotion": "sad",
+      "composite": 68.0,
+      "rule_pass_rate": 60.0,
+      "hallucination_rate": 20.0,
+      "json_valid": true,
+      "generation_time_s": 75.02
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.75,
+        "TOP_P": 0.85,
+        "REPETITION_PENALTY": 1.2,
+        "MAX_TOKENS_PER_PANEL": 200
+      },
+      "emotion": "angry",
+      "composite": 42.4,
+      "rule_pass_rate": 44.0,
+      "hallucination_rate": 60.0,
+      "json_valid": true,
+      "generation_time_s": 43.06
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.6,
+        "TOP_P": 1.0,
+        "REPETITION_PENALTY": 1.0,
+        "MAX_TOKENS_PER_PANEL": 200
+      },
+      "emotion": "tired",
+      "composite": 60.0,
+      "rule_pass_rate": 60.0,
+      "hallucination_rate": 40.0,
+      "json_valid": true,
+      "generation_time_s": 34.37
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.75,
+        "TOP_P": 0.9,
+        "REPETITION_PENALTY": 1.3,
+        "MAX_TOKENS_PER_PANEL": 120
+      },
+      "emotion": "happy",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 19.85
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.8,
+        "TOP_P": 0.88,
+        "REPETITION_PENALTY": 1.1,
+        "MAX_TOKENS_PER_PANEL": 160
+      },
+      "emotion": "anxious",
+      "composite": 52.0,
+      "rule_pass_rate": 60.0,
+      "hallucination_rate": 60.0,
+      "json_valid": true,
+      "generation_time_s": 42.43
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.9,
+        "TOP_P": 0.94,
+        "REPETITION_PENALTY": 1.2,
+        "MAX_TOKENS_PER_PANEL": 200
+      },
+      "emotion": "grief",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 19.74
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.75,
+        "TOP_P": 0.97,
+        "REPETITION_PENALTY": 1.4,
+        "MAX_TOKENS_PER_PANEL": 160
+      },
+      "emotion": "sad",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 23.48
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.65,
+        "TOP_P": 0.92,
+        "REPETITION_PENALTY": 1.15,
+        "MAX_TOKENS_PER_PANEL": 220
+      },
+      "emotion": "angry",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 19.2
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.75,
+        "TOP_P": 0.92,
+        "REPETITION_PENALTY": 1.35,
+        "MAX_TOKENS_PER_PANEL": 120
+      },
+      "emotion": "tired",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 25.47
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.9,
+        "TOP_P": 0.7,
+        "REPETITION_PENALTY": 1.3,
+        "MAX_TOKENS_PER_PANEL": 220
+      },
+      "emotion": "happy",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 27.88
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.75,
+        "TOP_P": 1.0,
+        "REPETITION_PENALTY": 1.3,
+        "MAX_TOKENS_PER_PANEL": 160
+      },
+      "emotion": "anxious",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 21.79
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.75,
+        "TOP_P": 0.94,
+        "REPETITION_PENALTY": 1.2,
+        "MAX_TOKENS_PER_PANEL": 120
+      },
+      "emotion": "grief",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 33.56
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.85,
+        "TOP_P": 0.92,
+        "REPETITION_PENALTY": 1.05,
+        "MAX_TOKENS_PER_PANEL": 140
+      },
+      "emotion": "sad",
+      "composite": 52.0,
+      "rule_pass_rate": 60.0,
+      "hallucination_rate": 60.0,
+      "json_valid": true,
+      "generation_time_s": 56.35
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.7,
+        "TOP_P": 0.85,
+        "REPETITION_PENALTY": 1.1,
+        "MAX_TOKENS_PER_PANEL": 250
+      },
+      "emotion": "angry",
+      "composite": 35.2,
+      "rule_pass_rate": 32.0,
+      "hallucination_rate": 60.0,
+      "json_valid": true,
+      "generation_time_s": 32.15
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.85,
+        "TOP_P": 0.92,
+        "REPETITION_PENALTY": 1.05,
+        "MAX_TOKENS_PER_PANEL": 120
+      },
+      "emotion": "tired",
+      "composite": 62.4,
+      "rule_pass_rate": 64.0,
+      "hallucination_rate": 40.0,
+      "json_valid": true,
+      "generation_time_s": 50.57
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.95,
+        "TOP_P": 0.9,
+        "REPETITION_PENALTY": 1.35,
+        "MAX_TOKENS_PER_PANEL": 120
+      },
+      "emotion": "happy",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 68.83
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 1.0,
+        "TOP_P": 0.7,
+        "REPETITION_PENALTY": 1.1,
+        "MAX_TOKENS_PER_PANEL": 100
+      },
+      "emotion": "anxious",
+      "composite": 92.8,
+      "rule_pass_rate": 88.0,
+      "hallucination_rate": 0.0,
+      "json_valid": true,
+      "generation_time_s": 31.92
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.8,
+        "TOP_P": 1.0,
+        "REPETITION_PENALTY": 1.1,
+        "MAX_TOKENS_PER_PANEL": 100
+      },
+      "emotion": "grief",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 58.33
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.7,
+        "TOP_P": 0.92,
+        "REPETITION_PENALTY": 1.35,
+        "MAX_TOKENS_PER_PANEL": 140
+      },
+      "emotion": "sad",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 39.46
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.9,
+        "TOP_P": 0.92,
+        "REPETITION_PENALTY": 1.25,
+        "MAX_TOKENS_PER_PANEL": 100
+      },
+      "emotion": "angry",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 26.07
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.85,
+        "TOP_P": 0.92,
+        "REPETITION_PENALTY": 1.4,
+        "MAX_TOKENS_PER_PANEL": 120
+      },
+      "emotion": "tired",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 32.97
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.65,
+        "TOP_P": 0.75,
+        "REPETITION_PENALTY": 1.25,
+        "MAX_TOKENS_PER_PANEL": 200
+      },
+      "emotion": "happy",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 41.98
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 1.0,
+        "TOP_P": 0.94,
+        "REPETITION_PENALTY": 1.35,
+        "MAX_TOKENS_PER_PANEL": 120
+      },
+      "emotion": "anxious",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 27.79
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.85,
+        "TOP_P": 0.9,
+        "REPETITION_PENALTY": 1.05,
+        "MAX_TOKENS_PER_PANEL": 160
+      },
+      "emotion": "grief",
+      "composite": 44.8,
+      "rule_pass_rate": 48.0,
+      "hallucination_rate": 60.0,
+      "json_valid": true,
+      "generation_time_s": 63.01
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.95,
+        "TOP_P": 1.0,
+        "REPETITION_PENALTY": 1.35,
+        "MAX_TOKENS_PER_PANEL": 160
+      },
+      "emotion": "sad",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 30.14
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.95,
+        "TOP_P": 1.0,
+        "REPETITION_PENALTY": 1.4,
+        "MAX_TOKENS_PER_PANEL": 140
+      },
+      "emotion": "angry",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 37.59
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.85,
+        "TOP_P": 0.95,
+        "REPETITION_PENALTY": 1.2,
+        "MAX_TOKENS_PER_PANEL": 220
+      },
+      "emotion": "tired",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 43.46
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.75,
+        "TOP_P": 0.97,
+        "REPETITION_PENALTY": 1.35,
+        "MAX_TOKENS_PER_PANEL": 100
+      },
+      "emotion": "happy",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 18.8
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.9,
+        "TOP_P": 0.88,
+        "REPETITION_PENALTY": 1.3,
+        "MAX_TOKENS_PER_PANEL": 200
+      },
+      "emotion": "anxious",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 33.15
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.8,
+        "TOP_P": 0.97,
+        "REPETITION_PENALTY": 1.15,
+        "MAX_TOKENS_PER_PANEL": 120
+      },
+      "emotion": "grief",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 60.8
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.9,
+        "TOP_P": 0.88,
+        "REPETITION_PENALTY": 1.0,
+        "MAX_TOKENS_PER_PANEL": 100
+      },
+      "emotion": "sad",
+      "composite": 75.2,
+      "rule_pass_rate": 72.0,
+      "hallucination_rate": 20.0,
+      "json_valid": true,
+      "generation_time_s": 58.05
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.95,
+        "TOP_P": 0.92,
+        "REPETITION_PENALTY": 1.4,
+        "MAX_TOKENS_PER_PANEL": 120
+      },
+      "emotion": "angry",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 5.58
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.85,
+        "TOP_P": 0.94,
+        "REPETITION_PENALTY": 1.05,
+        "MAX_TOKENS_PER_PANEL": 220
+      },
+      "emotion": "tired",
+      "composite": 52.0,
+      "rule_pass_rate": 60.0,
+      "hallucination_rate": 60.0,
+      "json_valid": true,
+      "generation_time_s": 54.99
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.85,
+        "TOP_P": 0.9,
+        "REPETITION_PENALTY": 1.05,
+        "MAX_TOKENS_PER_PANEL": 140
+      },
+      "emotion": "happy",
+      "composite": 35.2,
+      "rule_pass_rate": 32.0,
+      "hallucination_rate": 60.0,
+      "json_valid": true,
+      "generation_time_s": 48.7
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.9,
+        "TOP_P": 0.94,
+        "REPETITION_PENALTY": 1.3,
+        "MAX_TOKENS_PER_PANEL": 120
+      },
+      "emotion": "anxious",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 198.97
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.9,
+        "TOP_P": 0.92,
+        "REPETITION_PENALTY": 1.1,
+        "MAX_TOKENS_PER_PANEL": 220
+      },
+      "emotion": "grief",
+      "composite": 52.0,
+      "rule_pass_rate": 60.0,
+      "hallucination_rate": 60.0,
+      "json_valid": true,
+      "generation_time_s": 94.83
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.55,
+        "TOP_P": 0.94,
+        "REPETITION_PENALTY": 1.4,
+        "MAX_TOKENS_PER_PANEL": 200
+      },
+      "emotion": "sad",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 16.0
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 1.0,
+        "TOP_P": 0.95,
+        "REPETITION_PENALTY": 1.2,
+        "MAX_TOKENS_PER_PANEL": 160
+      },
+      "emotion": "angry",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 51.39
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.55,
+        "TOP_P": 0.88,
+        "REPETITION_PENALTY": 1.2,
+        "MAX_TOKENS_PER_PANEL": 220
+      },
+      "emotion": "tired",
+      "composite": 68.0,
+      "rule_pass_rate": 60.0,
+      "hallucination_rate": 20.0,
+      "json_valid": true,
+      "generation_time_s": 53.51
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.95,
+        "TOP_P": 0.8,
+        "REPETITION_PENALTY": 1.3,
+        "MAX_TOKENS_PER_PANEL": 140
+      },
+      "emotion": "happy",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 78.11
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.5,
+        "TOP_P": 0.95,
+        "REPETITION_PENALTY": 1.15,
+        "MAX_TOKENS_PER_PANEL": 100
+      },
+      "emotion": "anxious",
+      "composite": 52.0,
+      "rule_pass_rate": 60.0,
+      "hallucination_rate": 60.0,
+      "json_valid": true,
+      "generation_time_s": 35.33
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.65,
+        "TOP_P": 0.94,
+        "REPETITION_PENALTY": 1.25,
+        "MAX_TOKENS_PER_PANEL": 220
+      },
+      "emotion": "grief",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 36.61
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.6,
+        "TOP_P": 0.88,
+        "REPETITION_PENALTY": 1.4,
+        "MAX_TOKENS_PER_PANEL": 140
+      },
+      "emotion": "sad",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 51.13
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.6,
+        "TOP_P": 0.9,
+        "REPETITION_PENALTY": 1.0,
+        "MAX_TOKENS_PER_PANEL": 160
+      },
+      "emotion": "angry",
+      "composite": 52.8,
+      "rule_pass_rate": 48.0,
+      "hallucination_rate": 40.0,
+      "json_valid": true,
+      "generation_time_s": 55.6
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 1.0,
+        "TOP_P": 0.75,
+        "REPETITION_PENALTY": 1.4,
+        "MAX_TOKENS_PER_PANEL": 140
+      },
+      "emotion": "tired",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 17.96
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 1.0,
+        "TOP_P": 0.7,
+        "REPETITION_PENALTY": 1.25,
+        "MAX_TOKENS_PER_PANEL": 140
+      },
+      "emotion": "happy",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 29.49
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.55,
+        "TOP_P": 1.0,
+        "REPETITION_PENALTY": 1.4,
+        "MAX_TOKENS_PER_PANEL": 250
+      },
+      "emotion": "anxious",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 87.92
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.95,
+        "TOP_P": 0.7,
+        "REPETITION_PENALTY": 1.05,
+        "MAX_TOKENS_PER_PANEL": 180
+      },
+      "emotion": "grief",
+      "composite": 82.4,
+      "rule_pass_rate": 84.0,
+      "hallucination_rate": 20.0,
+      "json_valid": true,
+      "generation_time_s": 60.5
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.5,
+        "TOP_P": 0.95,
+        "REPETITION_PENALTY": 1.1,
+        "MAX_TOKENS_PER_PANEL": 250
+      },
+      "emotion": "sad",
+      "composite": 92.8,
+      "rule_pass_rate": 88.0,
+      "hallucination_rate": 0.0,
+      "json_valid": true,
+      "generation_time_s": 32.81
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.9,
+        "TOP_P": 0.8,
+        "REPETITION_PENALTY": 1.35,
+        "MAX_TOKENS_PER_PANEL": 100
+      },
+      "emotion": "angry",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 53.49
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.75,
+        "TOP_P": 0.7,
+        "REPETITION_PENALTY": 1.3,
+        "MAX_TOKENS_PER_PANEL": 180
+      },
+      "emotion": "tired",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 23.38
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.65,
+        "TOP_P": 0.7,
+        "REPETITION_PENALTY": 1.2,
+        "MAX_TOKENS_PER_PANEL": 220
+      },
+      "emotion": "happy",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 27.23
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.75,
+        "TOP_P": 0.95,
+        "REPETITION_PENALTY": 1.25,
+        "MAX_TOKENS_PER_PANEL": 250
+      },
+      "emotion": "anxious",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 42.21
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.75,
+        "TOP_P": 1.0,
+        "REPETITION_PENALTY": 1.35,
+        "MAX_TOKENS_PER_PANEL": 250
+      },
+      "emotion": "grief",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 13.59
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 1.0,
+        "TOP_P": 0.97,
+        "REPETITION_PENALTY": 1.3,
+        "MAX_TOKENS_PER_PANEL": 200
+      },
+      "emotion": "sad",
+      "composite": 0.0,
+      "rule_pass_rate": 0.0,
+      "hallucination_rate": 100.0,
+      "json_valid": false,
+      "generation_time_s": 138.39
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.9,
+        "TOP_P": 0.7,
+        "REPETITION_PENALTY": 1.1,
+        "MAX_TOKENS_PER_PANEL": 180
+      },
+      "emotion": "angry",
+      "composite": 42.4,
+      "rule_pass_rate": 44.0,
+      "hallucination_rate": 60.0,
+      "json_valid": true,
+      "generation_time_s": 41.24
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 1.0,
+        "TOP_P": 1.0,
+        "REPETITION_PENALTY": 1.1,
+        "MAX_TOKENS_PER_PANEL": 160
+      },
+      "emotion": "tired",
+      "composite": 52.0,
+      "rule_pass_rate": 60.0,
+      "hallucination_rate": 60.0,
+      "json_valid": true,
+      "generation_time_s": 35.06
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.5,
+        "TOP_P": 0.95,
+        "REPETITION_PENALTY": 1.1,
+        "MAX_TOKENS_PER_PANEL": 160
+      },
+      "emotion": "happy",
+      "composite": 58.4,
+      "rule_pass_rate": 44.0,
+      "hallucination_rate": 20.0,
+      "json_valid": true,
+      "generation_time_s": 34.7
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.65,
+        "TOP_P": 0.92,
+        "REPETITION_PENALTY": 1.0,
+        "MAX_TOKENS_PER_PANEL": 100
+      },
+      "emotion": "anxious",
+      "composite": 67.2,
+      "rule_pass_rate": 72.0,
+      "hallucination_rate": 40.0,
+      "json_valid": true,
+      "generation_time_s": 57.9
+    },
+    {
+      "combo": {
+        "TEMPERATURE": 0.75,
+        "TOP_P": 0.7,
+        "REPETITION_PENALTY": 1.2,
+        "MAX_TOKENS_PER_PANEL": 180
+      },
+      "emotion": "grief",
+      "composite": 60.8,
+      "rule_pass_rate": 48.0,
+      "hallucination_rate": 20.0,
+      "json_valid": true,
+      "generation_time_s": 32.15
+    }
+  ]
+}

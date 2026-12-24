@@ -1,0 +1,56 @@
+{
+  "premise": "I broke a violin string minutes before my violin recital.",
+  "scene": "music school",
+  "cast": [
+    "Mia",
+    "Leo"
+  ],
+  "emotion": "anxious",
+  "beats": [
+    "panic",
+    "doubt",
+    "courage",
+    "relief"
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "scene": "music school",
+      "emotion_beat": "panic",
+      "speaker": "Mia",
+      "visual": "Mia reaches into her pocket to look for a forgotten violin case.",
+      "dialogue": "The strings were hidden there."
+    },
+    {
+      "panel": 2,
+      "scene": "music school",
+      "emotion_beat": "doubt",
+      "speaker": "Leo",
+      "visual": "Leo points to one of the broken strings near the wall.",
+      "dialogue": "You have no idea where it is."
+    },
+    {
+      "panel": 3,
+      "scene": "music school",
+      "emotion_beat": "courage",
+      "speaker": "Mia",
+      "visual": "Mia draws out her fingers with trembling hands until she finds the correct one.",
+      "dialogue": "Let me try this time."
+    },
+    {
+      "panel": 4,
+      "scene": "music school",
+      "emotion_beat": "relief",
+      "speaker": "Leo",
+      "visual": "Leo holds up a new string that aligns perfectly against the wall.",
+      "dialogue": "That's your lucky draw."
+    }
+  ],
+  "_meta": {
+    "model": "panel_adapter",
+    "seed": 81,
+    "candidates": 12,
+    "accepted": 8,
+    "panel_count": 4
+  }
+}

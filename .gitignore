@@ -1,0 +1,26 @@
+.env
+.venv/
+__pycache__/
+.story_history/
+panel_runs/
+.panelenv/
+
+# Model weights and training checkpoints are stored on Drive.
+*.safetensors
+*.safetensors.index.json
+adapter_model*.bin
+pytorch_model*.bin
+pytorch_model.bin.index.json
+*.pt
+*.pth
+*.ckpt
+*.gguf
+checkpoint-*/
+
+panel_adapter
+
+#story set for testing
+results/
+
+dataset.csv
+dataset.json

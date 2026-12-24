@@ -1,0 +1,68 @@
+{
+  "premise": "I broke a violin string minutes before my violin recital.",
+  "scene": "music school",
+  "cast": [
+    "Mia",
+    "Leo"
+  ],
+  "emotion": "anxious",
+  "beats": [
+    "panic",
+    "doubt",
+    "courage",
+    "relief"
+  ],
+  "shots": [
+    "Mia lifts a snapped violin string as the stage manager calls her name.",
+    "Leo opens his violin case and offers Mia his own violin.",
+    "Mia tests a scale on the borrowed violin and steps onto the stage.",
+    "Leo applauds from the wings as Mia finishes her last note."
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "scene": "music school",
+      "emotion_beat": "panic",
+      "speaker": "Mia",
+      "visual": "Mia lifts a snapped violin string as the stage manager calls her name.",
+      "dialogue": "Why did I have to break that string?"
+    },
+    {
+      "panel": 2,
+      "scene": "music school",
+      "emotion_beat": "doubt",
+      "speaker": "Leo",
+      "visual": "Leo opens his violin case and offers Mia his own violin.",
+      "dialogue": "We need one for today's recital."
+    },
+    {
+      "panel": 3,
+      "scene": "music school",
+      "emotion_beat": "courage",
+      "speaker": "Mia",
+      "visual": "Mia tests a scale on the borrowed violin and steps onto the stage.",
+      "dialogue": "It'll be fine with one broken string."
+    },
+    {
+      "panel": 4,
+      "scene": "music school",
+      "emotion_beat": "relief",
+      "speaker": "Leo",
+      "visual": "Leo applauds from the wings as Mia finishes her last note.",
+      "dialogue": "Good job, Mia. Your violin has no strings."
+    }
+  ],
+  "_meta": {
+    "model": "panel_adapter",
+    "mode": "supplied shots",
+    "accepted_lines_per_shot": [
+      11,
+      12,
+      11,
+      12
+    ],
+    "panel_count": 4,
+    "seed": 81,
+    "candidates": 12
+  }
+}

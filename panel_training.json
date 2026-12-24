@@ -1,0 +1,49 @@
+{
+  "base": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "train": 18,
+  "dev": 6,
+  "seed": 42,
+  "base_loss": 2.724131689071655,
+  "base_perplexity": 15.243172365647238,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 2.809771286116706,
+      "dev_loss": 2.404276645978292,
+      "dev_perplexity": 11.070419552733572
+    },
+    {
+      "epoch": 2,
+      "train_loss": 2.554761436250475,
+      "dev_loss": 2.2783045947551726,
+      "dev_perplexity": 9.76011901738814
+    },
+    {
+      "epoch": 3,
+      "train_loss": 2.3838878207736545,
+      "dev_loss": 2.2017381580670676,
+      "dev_perplexity": 9.040714040511759
+    },
+    {
+      "epoch": 4,
+      "train_loss": 2.242367241117689,
+      "dev_loss": 2.18053249001503,
+      "dev_perplexity": 8.851018082861867
+    },
+    {
+      "epoch": 5,
+      "train_loss": 2.113613201512231,
+      "dev_loss": 2.1815405082702637,
+      "dev_perplexity": 8.859944568941406
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.9804415305455525,
+      "dev_loss": 2.216949087778727,
+      "dev_perplexity": 9.179282915291855
+    }
+  ],
+  "best_epoch": 4,
+  "peak_allocated_mib": 1650
+}

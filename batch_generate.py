@@ -2,10 +2,10 @@
 # -*- coding: utf-8 -*-
 """
 batch_generate.py — generate a MoodWeaver evaluation set with the BASE models
-(llama = Qwen2.5 1.5B, mistral = Mistral 7B) by importing stage2_story_generation
+(llama = Qwen2.5 1.5B, mistral = Mistral 7B) by importing story_generation
 and loading each model ONCE, then looping over many (emotion, panel-count) settings.
 
-Why import instead of shelling out 30 times: each `python stage2_story_generation.py`
+Why import instead of shelling out 30 times: each `python story_generation.py`
 call reloads the whole model into the GPU. For Mistral 7B that meant 30 reloads and
 the Windows access-violation crashes. Here the model is loaded a single time per run.
 
@@ -14,13 +14,12 @@ the Windows access-violation crashes. Here the model is loaded a single time per
     python batch_generate.py --models mistral --runs 30 --resume
     python batch_generate.py --panels 4 6 8 10 --runs 24
 
-Output (default): eval_set_llama/  and  eval_set_mistral/
+Output (default): generated_llama/ and generated_mistral/
 Files: story_<emotion>_p<panels>_<seq>.json  (schema identical to your generator,
 with _meta.emotion / _meta.panel_count / _meta.model_used for evaluate.py).
 
-Then evaluate (merged vs base):
-    python evaluate.py --models "merged=eval_set" \
-        "mistral=eval_set_mistral" "qwen=eval_set_llama" --judge --conditioning
+Then evaluate:
+    python evaluate.py --models generated_mistral generated_llama
 """
 
 from __future__ import annotations
@@ -71,15 +70,15 @@ def generate_set(model_key: str, out_dir: str, runs: int,
                  device: str, resume: bool) -> Tuple[int, int, List[Tuple[str, str]]]:
     """Load one model, generate `runs` stories varying emotion/panels, save each."""
     # Heavy import happens here so the module can be imported/tested without torch.
-    import stage2_story_generation as s2
+    import story_generation as s2
 
     os.makedirs(out_dir, exist_ok=True)
     plan = build_plan(runs, emotions, panels)
 
     print(f"\n[{model_key}] loading model once "
-          f"({s2.MODEL_REGISTRY[model_key]['display']}) ...", flush=True)
+          f"({s2.MODEL_REGISTRY[model_key]}) ...", flush=True)
     t0 = time.time()
-    gen = s2.StoryGenerator(model_key=model_key, device=device)
+    gen = s2.StoryGenerator(model_key=model_key, device=device, history=out_dir)
     print(f"[{model_key}] model ready in {round(time.time()-t0,1)}s\n", flush=True)
 
     temp = _envf("TEMPERATURE", 0.72)
@@ -95,13 +94,15 @@ def generate_set(model_key: str, out_dir: str, runs: int,
         stem = f"story_{emotion}_p{n}_{per_emotion[emotion]:02d}"
         target = os.path.join(out_dir, f"{stem}.json")
         if resume and os.path.exists(target):
+            saved = s2.read_story(s2.Path(target))
+            if s2.validate(saved, n) or saved.get('_meta', {}).get('emotion') != emotion:
+                raise ValueError(f'Invalid resume file: {target}')
             print(f"[{model_key}][{idx:>2}/{len(plan)}] skip (exists) {stem}")
             ok += 1
             continue
 
-        sec = s2.SECONDARY_DEFAULTS.get(emotion, [{"emotion": "unnamed", "score": 0.10}])
         emo = s2.EmotionOutput(
-            primary_emotion=emotion, confidence=conf, secondary_emotions=sec,
+            primary_emotion=emotion, confidence=conf,
             somatic_markers=True, user_text=EMOTION_CONTEXT.get(emotion, "..."),
         )
         print(f"[{model_key}][{idx:>2}/{len(plan)}] emotion={emotion:<8} panels={n} ...",
@@ -111,17 +112,17 @@ def generate_set(model_key: str, out_dir: str, runs: int,
                 emotion=emo, panel_count=n,
                 temperature=temp, top_p=top_p, rep_penalty=rep, max_retries=retries,
             )
-            payload = script.to_dict()
-            payload["_meta"]["emotion"] = emotion
-            payload["_meta"]["panel_count"] = n
-            payload["_meta"]["arc"] = s2.MOOD_ARCS.get(emotion, s2.DEFAULT_ARC)["journey"]
+            payload = script
             with open(target, "w", encoding="utf-8") as fh:
                 json.dump(payload, fh, indent=2, ensure_ascii=False)
             ok += 1
             print(f"ok ({payload['_meta'].get('generation_time_s','?')}s) -> {stem}.json")
         except Exception as e:
             # Base models often fail the schema after retries — record and continue.
-            msg = str(e).splitlines()[0][:160]
+            if getattr(e, 'code', None) == 429:
+                failed.append((stem, 'Quota exhausted; resume after reset'))
+                break
+            msg = str(e).splitlines()[0][:160] if isinstance(e, ValueError) else type(e).__name__
             failed.append((stem, msg))
             print(f"FAILED: {msg}")
 
@@ -134,7 +135,7 @@ def generate_set(model_key: str, out_dir: str, runs: int,
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="Batch-generate eval sets with base models.")
     ap.add_argument("--models", nargs="+", default=["llama", "mistral"],
-                    choices=["llama", "mistral", "tiny", "finetuned"],
+                    choices=["gemini", "llama", "mistral", "tiny", "finetuned"],
                     help="which registry models to run (default: llama mistral)")
     ap.add_argument("--runs", type=int, default=30, help="stories per model (default 30)")
     ap.add_argument("--emotions", nargs="+",
@@ -142,13 +143,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--panels", nargs="+", type=int, default=[4, 5, 6, 7, 8],
                     help="panel counts to cycle (4-10)")
     ap.add_argument("--device", default="auto")
-    ap.add_argument("--out-prefix", default="eval_set_",
+    ap.add_argument("--out-prefix", default="generated_",
                     help="output folder prefix; folder = <prefix><model> (default eval_set_)")
     ap.add_argument("--resume", action="store_true", help="skip stories already saved")
     args = ap.parse_args(argv)
 
-    if not os.path.exists("stage2_story_generation.py"):
-        print("ERROR: stage2_story_generation.py must be in the current directory.",
+    if not os.path.exists("story_generation.py"):
+        print("ERROR: story_generation.py must be in the current directory.",
               file=sys.stderr)
         return 2
     for n in args.panels:
@@ -161,7 +162,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         out_dir = f"{args.out_prefix}{m}"
         ok, total, failed = generate_set(m, out_dir, args.runs, args.emotions,
                                          args.panels, args.device, args.resume)
-        summary.append((m, out_dir, ok, total, len(failed)))
+        summary.append((m, out_dir, ok, total, total - ok))
 
     print("\n" + "=" * 60)
     print("SUMMARY")
@@ -171,9 +172,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     def _lbl(m: str) -> str:
         return "qwen" if m == "llama" else m
     folders = " ".join(f'"{_lbl(m)}={o}"' for m, o, *_ in summary)
-    print("Evaluate merged vs base:")
-    print(f'  python evaluate.py --models "merged=eval_set" {folders} --judge --conditioning')
-    return 0
+    print(f'  python evaluate.py --models {folders}')
+    return int(any(item[-1] for item in summary))
 
 
 if __name__ == "__main__":

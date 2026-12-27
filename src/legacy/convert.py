@@ -1,9 +1,11 @@
 import json
+from pathlib import Path
 import pandas as pd
 
 # ---------- Load JSON ----------
-INPUT_JSON = "dataset.json"      # change filename if needed
-OUTPUT_CSV = "dataset.csv"
+DATA = Path(__file__).resolve().parents[2] / 'data'
+INPUT_JSON = DATA / 'dataset.json'
+OUTPUT_CSV = DATA / 'dataset.csv'
 
 with open(INPUT_JSON, "r", encoding="utf-8") as f:
     data = json.load(f)

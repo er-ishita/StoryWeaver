@@ -5,21 +5,21 @@ batch_generate.py — generate a MoodWeaver evaluation set with the BASE models
 (llama = Qwen2.5 1.5B, mistral = Mistral 7B) by importing story_generation
 and loading each model ONCE, then looping over many (emotion, panel-count) settings.
 
-Why import instead of shelling out 30 times: each `python story_generation.py`
+Why import instead of shelling out 30 times: each `python -m src.legacy.story_generation`
 call reloads the whole model into the GPU. For Mistral 7B that meant 30 reloads and
 the Windows access-violation crashes. Here the model is loaded a single time per run.
 
-    python batch_generate.py                      # both llama + mistral, 30 each
-    python batch_generate.py --models llama        # just Qwen 1.5B
-    python batch_generate.py --models mistral --runs 30 --resume
-    python batch_generate.py --panels 4 6 8 10 --runs 24
+    python -m src.legacy.batch_generate                      # both llama + mistral, 30 each
+    python -m src.legacy.batch_generate --models llama        # just Qwen 1.5B
+    python -m src.legacy.batch_generate --models mistral --runs 30 --resume
+    python -m src.legacy.batch_generate --panels 4 6 8 10 --runs 24
 
 Output (default): generated_llama/ and generated_mistral/
 Files: story_<emotion>_p<panels>_<seq>.json  (schema identical to your generator,
 with _meta.emotion / _meta.panel_count / _meta.model_used for evaluate.py).
 
 Then evaluate:
-    python evaluate.py --models generated_mistral generated_llama
+    python -m src.legacy.evaluate --models generated_mistral generated_llama
 """
 
 from __future__ import annotations
@@ -39,7 +39,6 @@ for _s in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 # Per-emotion user context so prompts aren't incoherent (e.g. a "heavy" line for happy).
 EMOTION_CONTEXT = {
@@ -70,7 +69,7 @@ def generate_set(model_key: str, out_dir: str, runs: int,
                  device: str, resume: bool) -> Tuple[int, int, List[Tuple[str, str]]]:
     """Load one model, generate `runs` stories varying emotion/panels, save each."""
     # Heavy import happens here so the module can be imported/tested without torch.
-    import story_generation as s2
+    from . import story_generation as s2
 
     os.makedirs(out_dir, exist_ok=True)
     plan = build_plan(runs, emotions, panels)
@@ -148,10 +147,6 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--resume", action="store_true", help="skip stories already saved")
     args = ap.parse_args(argv)
 
-    if not os.path.exists("story_generation.py"):
-        print("ERROR: story_generation.py must be in the current directory.",
-              file=sys.stderr)
-        return 2
     for n in args.panels:
         if not (4 <= n <= 10):
             print(f"ERROR: panel count {n} out of range 4-10.", file=sys.stderr)
@@ -172,7 +167,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     def _lbl(m: str) -> str:
         return "qwen" if m == "llama" else m
     folders = " ".join(f'"{_lbl(m)}={o}"' for m, o, *_ in summary)
-    print(f'  python evaluate.py --models {folders}')
+    print(f'  python -m src.legacy.evaluate --models {folders}')
     return int(any(item[-1] for item in summary))
 
 

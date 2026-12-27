@@ -6,12 +6,13 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 BASE = 'Qwen/Qwen2.5-0.5B-Instruct'
 REVISION = '7ae557604adf67be50417f59c2c2f167def9a775'
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
+RUNS = ROOT / 'panel_runs'
 ADAPTER = ROOT / 'panel_adapter'
 
 
 def corpus(split):
-    for block in (ROOT / f'panels_{split}.txt').read_text(encoding='utf8').strip().split('\n\n'):
+    for block in (ROOT / 'data' / f'panels_{split}.txt').read_text(encoding='utf8').strip().split('\n\n'):
         header, *lines = block.splitlines()
         emotion, scene, first, second, premise = header.split('|')
         beats, visuals, dialogue = zip(*(line.split('|') for line in lines))

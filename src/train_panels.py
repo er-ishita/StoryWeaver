@@ -5,7 +5,7 @@ import random
 import torch
 from peft import LoraConfig, get_peft_model
 
-from panel_model import ADAPTER, BASE, REVISION, corpus, load_base, prefix, prompt
+from .panel_model import ADAPTER, BASE, REVISION, ROOT, corpus, load_base, prefix, prompt
 
 
 def encode(tokenizer, item, device):
@@ -65,7 +65,7 @@ def main():
             model.save_pretrained(ADAPTER, save_embedding_layers=False)
         if torch.cuda.is_available():
             report['peak_allocated_mib'] = round(torch.cuda.max_memory_allocated()/2**20)
-        (ADAPTER.parent / 'panel_training.json').write_text(json.dumps(report, indent=2), encoding='utf8')
+        (ROOT / 'reports' / 'panel_training.json').write_text(json.dumps(report, indent=2), encoding='utf8')
     if 'best_epoch' not in report:
         raise RuntimeError('No improvement over baseline')
 

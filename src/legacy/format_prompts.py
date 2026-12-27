@@ -26,7 +26,6 @@ import os
 import sys
 from typing import Any, Dict, List, Optional
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 
 def build_record(row, s2):
@@ -64,10 +63,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--seed", type=int, default=42, help="shuffle seed for the val split")
     args = ap.parse_args(argv)
 
-    if not os.path.exists("story_generation.py"):
-        print("ERROR: story_generation.py must be beside this script.", file=sys.stderr)
-        return 2
-    import story_generation as s2
+    from . import story_generation as s2
 
     if not os.path.exists(args.dataset):
         print(f"ERROR: dataset not found: {args.dataset}", file=sys.stderr)
@@ -75,7 +71,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     with open(args.dataset, newline="", encoding="utf-8-sig") as fh:
         rows = list(csv.DictReader(fh))
-    from story_quality import Novelty, words
+    from ..story_quality import Novelty, words
     index = Novelty()
     records, groups = [], {}
     for row in rows:

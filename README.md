@@ -10,6 +10,7 @@ The local model uses **Qwen2.5-0.5B-Instruct** with a **LoRA adapter**. Once the
 
 - [Features](#features)
 - [Quick start](#quick-start)
+- [Browser studio](#browser-studio)
 - [How to run](#how-to-run)
 - [Example output](#example-output)
 - [Pipeline](#pipeline)
@@ -19,6 +20,7 @@ The local model uses **Qwen2.5-0.5B-Instruct** with a **LoRA adapter**. Once the
 
 ## Features
 
+- **Browser studio:** Write a brief, preview your panels, reopen saved stories, copy the script, or export JSON. No Node.js or frontend build step is required.
 - **Emotional arcs:** Choose `anxious`, `angry`, `sad`, `grief`, `happy`, or `tired`. Use the default four beats or specify your own sequence.
 - **Two-character dialogue:** The first character tells the story from their perspective. Speakers alternate across panels.
 - **Two writing modes:** Generate a complete draft from a premise, or keep your own shot descriptions and generate only the dialogue.
@@ -61,15 +63,15 @@ Run all subsequent commands from the repository root. In a new PowerShell sessio
 The loader uses a specific revision from the local Hugging Face cache. This command downloads the same revision used during training:
 
 ```powershell
-& $py -c "from huggingface_hub import snapshot_download; from panel_model import BASE, REVISION; snapshot_download(BASE, revision=REVISION, allow_patterns=['*.json', '*.safetensors', 'merges.txt'])"
+& $py -c "from huggingface_hub import snapshot_download; from src.panel_model import BASE, REVISION; snapshot_download(BASE, revision=REVISION, allow_patterns=['*.json', '*.safetensors', 'merges.txt'])"
 ```
 
 ### 3. Get the StoryWeaver adapter
 
-**The adapter is not included in Git.** You need both the base model and the adapter. Choose one route:
+**The adapter weights are not included in Git.** You need both the base model and the adapter. Choose one route:
 
-- **Use pretrained weights:** If you have the Google Drive release, extract the matching configuration and weights into `panel_adapter/` as shown below. The Drive link is not yet published here.
-- **Train locally:** Run `& $py train_panels.py` using the included corpus. This creates the adapter directory when a checkpoint improves on the base model.
+- **Use pretrained weights:** [Download the StoryWeaver adapter from Google Drive](https://drive.google.com/drive/folders/1bQt-cYGUCLD-9o8Sk2EBbQ863DFggSWT?usp=sharing). Place `adapter_model.safetensors` beside its matching configuration under `panel_adapter/`. Do not nest a second adapter folder inside it.
+- **Train locally:** Run `& $py -m src.train_panels` using the included corpus. Training saves an adapter when a checkpoint improves on the base model.
 
 ```text
 panel_adapter/
@@ -77,12 +79,24 @@ panel_adapter/
 └── adapter_model.safetensors
 ```
 
+## Browser studio
+
+```powershell
+& $py -X utf8 -m src.server
+```
+
+Open [StoryWeaver on localhost](http://127.0.0.1:8765) and keep the terminal open. The initial preview is an edited [sample](examples/guided_demo.json), not a live model prediction. Choose **New story** to clear the brief or **Surprise me** for a starting idea. Pick **Free story** to draft actions and dialogue, or **Storyboard** to supply one action per panel. Choose four or five panels and generate. The first request loads the model; subsequent requests reuse it.
+
+**History** shows the latest 50 studio outputs stored locally as `panel_runs/studio-*.json`. These files contain your premise and dialogue. They are excluded from Git. **Copy** copies the script; **Export JSON** downloads the displayed story. Stop the server with `Ctrl+C`. For another port, use `-m src.server --port 8766` and open the address printed in the terminal.
+
 ## How to run
+
+Prefer the command line? Run these commands from the same environment without starting the server.
 
 ### Generate a complete script
 
 ```powershell
-& $py -X utf8 generate_panels.py `
+& $py -X utf8 -m src.generate_panels `
   --emotion anxious `
   --scene 'music school' `
   --cast Mia Leo `
@@ -97,7 +111,7 @@ This prints the panels and saves `panel_runs/81.json`. Omit `--seed` for a fresh
 Use `--shots` to preserve the action in each panel. Supply one quoted description for each beat, in order.
 
 ```powershell
-& $py -X utf8 generate_panels.py `
+& $py -X utf8 -m src.generate_panels `
   --emotion anxious --scene 'music school' --cast Mia Leo `
   --text 'I broke a violin string minutes before my violin recital.' `
   --beats panic doubt courage relief `
@@ -127,7 +141,7 @@ For five panels, try `--beats panic doubt resolve courage relief`. Keep each inp
 
 ## Example output
 
-The first panel from the [storyboard demo](storyboard_demo.json) pairs a supplied visual with generated dialogue:
+The first panel from the [storyboard demo](examples/storyboard_demo.json) pairs a supplied visual with generated dialogue:
 
 ```json
 {
@@ -140,7 +154,7 @@ The first panel from the [storyboard demo](storyboard_demo.json) pairs a supplie
 }
 ```
 
-The full JSON also contains the premise, cast, emotion, beats, and generation metadata. Compare the [free draft](violin_demo.json) with the [guided draft](storyboard_demo.json) to see how supplying actions changes the result.
+The full JSON also contains the premise, cast, emotion, beats, and generation metadata. Compare the [free draft](examples/violin_demo.json) with the [guided draft](examples/storyboard_demo.json) to see how supplying actions changes the result.
 
 ## Pipeline
 
@@ -168,34 +182,38 @@ Premise + scene + two characters + emotion
 
 ```text
 StoryWeaver/
-├── generate_panels.py        # Local generator and command-line interface
-├── panel_model.py            # Base model, tokenizer, prompts, and corpus loader
-├── story_quality.py          # Text normalization and overlap checks
-├── train_panels.py           # LoRA training and checkpoint selection
-├── compare_panels.py         # Base vs. adapter comparison
-├── panels_train.txt          # 18 training stories
-├── panels_dev.txt            # 6 development stories
-├── panel_adapter/            # Local weights and config (not in Git)
-├── panel_runs/               # Generated stories and comparison history (not in Git)
-├── panel_training.json       # Loss and perplexity by epoch
-├── panel_comparison.json     # Raw outputs and formatting metrics
-├── requirements-panels.txt   # Local model dependencies
-├── DATASET.md                # Corpus format and split details
+├── src/                      # Python package
+│   ├── server.py             # Local HTTP server and generation API
+│   ├── generate_panels.py    # Drafting, ranking, and CLI
+│   ├── panel_model.py        # Model loading, prompts, and data access
+│   ├── story_quality.py      # Text overlap checks
+│   ├── train_panels.py       # LoRA fine-tuning
+│   ├── compare_panels.py     # Base vs. adapter comparison
+│   └── legacy/               # Earlier Gemini and dataset tools
+├── frontend/                 # HTML, CSS, JavaScript, and cover illustration
+├── data/                     # Training and development stories, older outlines
+├── docs/                     # Pipeline and dataset notes
+├── examples/                 # Sample JSON scripts
+├── reports/                  # Training history and evaluation results
+├── panel_adapter/            # Adapter config and downloaded weights
+├── panel_runs/               # Private local outputs (ignored by Git)
+├── requirements-panels.txt   # Local model and studio dependencies
+├── requirements.txt          # Legacy Gemini dependencies
 └── README.md
 ```
 
-This tree focuses on the local model. The older `story_generation.py`, `batch_generate.py`, and `evaluate.py` scripts use a different story format. Use `generate_panels.py` and `compare_panels.py` for the adapter described here.
+See the [pipeline walkthrough](docs/pipeline.md) for implementation details. Older scripts use a different schema; run them as modules, for example `python -m src.legacy.evaluate --help`.
 
 ## Training and evaluation
 
-The [synthetic corpus](DATASET.md) contains **24 stories and 101 panels** across six emotions. Training uses 18 stories; the other six guide checkpoint selection. Each record pairs a premise and cast with alternating lines of action and dialogue.
+The [synthetic corpus](docs/DATASET.md) contains **24 stories and 101 panels** across six emotions. Training uses 18 stories; the other six guide checkpoint selection. Each record pairs a premise and cast with alternating lines of action and dialogue.
 
 ```powershell
 # Train a new adapter. Back up any existing adapter and training report first.
-& $py -X utf8 train_panels.py
+& $py -X utf8 -m src.train_panels
 
-# Compare the saved adapter with the base model. This replaces panel_comparison.json.
-& $py -X utf8 compare_panels.py
+# Compare the saved adapter with the base model. This replaces reports/panel_comparison.json.
+& $py -X utf8 -m src.compare_panels
 ```
 
 If you already have an adapter, run only the comparison command. Training freezes the base weights and updates 540,672 LoRA parameters. The recorded run used six epochs and saved **epoch 4**, which had the lowest development loss.
@@ -209,7 +227,7 @@ If you already have an adapter, run only the comparison command. Training freeze
 
 **What these results mean:** The adapter followed the requested structure more consistently. The base model often wrote Markdown or prose instead. The comparison uses greedy decoding without the generator's ranking step. These six examples also selected the checkpoint, so this is not an independent test of story quality. Review dialogue, character consistency, and plot logic before using a draft.
 
-Inspect the [training history](panel_training.json) and [raw comparison outputs](panel_comparison.json) to see the evidence behind the table.
+Inspect the [training history](reports/panel_training.json) and [raw comparison outputs](reports/panel_comparison.json) to see the evidence behind the table.
 
 ## Troubleshooting
 

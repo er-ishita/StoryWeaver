@@ -1,13 +1,14 @@
 import argparse
 import json
 import secrets
+from functools import cache
 from pathlib import Path
 
 import torch
 from peft import PeftModel
 
-from panel_model import ADAPTER, corpus, load_base, prefix, prompt
-from story_quality import Novelty, content, words
+from .panel_model import ADAPTER, RUNS, corpus, load_base, prefix, prompt
+from .story_quality import Novelty, content, words
 
 ARCS = {
     'angry': ['anger', 'defense', 'resolve', 'respect'],
@@ -91,11 +92,16 @@ def storyboard(model, tokenizer, item, candidates):
                 accepted_lines_per_shot=scores, panel_count=len(panels)))
 
 
+@cache
+def load_writer():
+    base, tokenizer = load_base()
+    return PeftModel.from_pretrained(base, ADAPTER).eval(), tokenizer
+
+
 @torch.inference_mode()
 def generate(item, seed, candidates, previous):
+    model, tokenizer = load_writer()
     torch.manual_seed(seed)
-    base, tokenizer = load_base()
-    model = PeftModel.from_pretrained(base, ADAPTER).eval()
     if item.get('shots'):
         result = storyboard(model, tokenizer, item, candidates)
         result['_meta'].update(seed=seed, candidates=candidates)
@@ -150,10 +156,10 @@ def main():
     item = dict(premise=args.text, scene=args.scene, cast=args.cast, emotion=args.emotion, beats=beats)
     if args.shots:
         item['shots'] = args.shots
-    target = args.out or Path('panel_runs') / f'{args.seed}.json'
+    target = args.out or RUNS / f'{args.seed}.json'
     if target.exists():
         parser.error('Output already exists. Choose another file.')
-    previous = Path('panel_runs').glob('*.json')
+    previous = RUNS.glob('*.json')
     result = generate(item, args.seed, args.candidates, previous)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf8')

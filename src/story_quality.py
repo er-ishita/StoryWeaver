@@ -98,7 +98,7 @@ class Novelty:
         return False
 
 
-def load_corpus(index, path=Path(__file__).with_name('dataset.csv')):
+def load_corpus(index, path=Path(__file__).resolve().parents[1] / 'data' / 'dataset.csv'):
     prompts = defaultdict(list)
     if path.exists():
         with path.open(encoding='utf-8-sig', newline='') as source:

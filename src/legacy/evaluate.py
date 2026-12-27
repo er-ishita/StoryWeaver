@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from statistics import mean
 
-from story_quality import Novelty, load_corpus, read_story, validate, visuals, words
+from ..story_quality import Novelty, load_corpus, read_story, validate, visuals, words
 
 
 def evaluate(folder, corpus):

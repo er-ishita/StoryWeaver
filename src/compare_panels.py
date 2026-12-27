@@ -4,8 +4,8 @@ from contextlib import nullcontext
 import torch
 from peft import PeftModel
 
-from panel_model import ADAPTER, ROOT, corpus, load_base, prefix, prompt
-from story_quality import Novelty, words
+from .panel_model import ADAPTER, ROOT, corpus, load_base, prefix, prompt
+from .story_quality import Novelty, words
 
 
 @torch.inference_mode()
@@ -40,7 +40,7 @@ def main():
                             total_panels=sum(len(item['beats']) for item in cases),
                             train_overlap_flags_among_complete=reused, raw_outputs=texts)
         print(name, formatted, valid, flush=True)
-        (ROOT / 'panel_comparison.json').write_text(json.dumps(report, indent=2), encoding='utf8')
+        (ROOT / 'reports' / 'panel_comparison.json').write_text(json.dumps(report, indent=2), encoding='utf8')
 
 
 if __name__ == '__main__':

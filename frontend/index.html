@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StoryWeaver · Story studio</title>
+  <link rel="stylesheet" href="/studio.css">
+  <script src="/studio.js" defer></script>
+</head>
+<body>
+  <header><nav>
+    <a href="/" class="logo"><span data-icon="book"></span>StoryWeaver</a>
+    <div class="nav-actions">
+      <button id="library"><span data-icon="history"></span>History</button>
+      <button id="new"><span data-icon="plus"></span>New story</button>
+    </div>
+  </nav></header>
+  <main>
+    <aside>
+      <div class="row"><h1>Story setup</h1><button id="inspire"><span data-icon="dice"></span>Surprise me</button></div>
+      <form id="form">
+        <fieldset id="inputs">
+          <div class="switch">
+            <label><input type="radio" name="mode" value="free" checked><span data-icon="spark"></span>Free story</label>
+            <label><input type="radio" name="mode" value="guided"><span data-icon="grid"></span>Storyboard</label>
+          </div>
+          <label class="row" for="premise">Premise <small id="counter"></small></label>
+          <textarea id="premise" maxlength="320" required placeholder="What happens to your main character?"></textarea>
+          <label for="scene">Setting</label>
+          <div class="field"><span data-icon="pin"></span><input id="scene" maxlength="80" placeholder="Where does it happen?" required></div>
+          <label for="first">Characters</label>
+          <div class="pair"><div class="field"><span data-icon="user"></span><input aria-label="First character" id="first" placeholder="First name" maxlength="32" required></div>
+          <div class="field"><span data-icon="user"></span><input aria-label="Second character" id="second" placeholder="Second name" maxlength="32" required></div></div>
+          <label for="emotion">Starting emotion</label>
+          <div class="field"><span data-icon="heart"></span><select id="emotion">
+            <option value="anxious">Anxious</option><option value="happy">Happy</option><option value="angry">Angry</option>
+            <option value="sad">Sad</option><option value="grief">Grief</option><option value="tired">Tired</option>
+          </select></div>
+          <div class="row count"><strong>Number of panels</strong><div class="switch">
+            <label><input type="radio" name="count" value="4" checked>4</label>
+            <label><input type="radio" name="count" value="5">5</label>
+          </div></div>
+          <div id="shots" hidden></div>
+          <button class="primary" type="submit" id="generate"><span data-icon="spark"></span><span id="action">Generate story</span></button>
+        </fieldset>
+        <p id="message" role="status"></p>
+      </form>
+      <div class="local"><span data-icon="lock"></span>Runs locally on your device</div>
+    </aside>
+    <section id="preview" aria-label="Story preview">
+      <div class="cover">
+        <span id="tag">Sample story</span>
+        <h2 id="title">The Last String</h2>
+        <div class="meta"><span data-icon="pin"></span><span id="location"></span><i></i><span data-icon="users"></span><span id="names"></span></div>
+      </div>
+      <div class="row toolbar"><h3>Story panels</h3><div class="tools">
+        <button id="copy" title="Copy script"><span data-icon="copy"></span>Copy</button>
+        <button id="download" title="Download JSON"><span data-icon="download"></span>Export JSON</button>
+      </div></div>
+      <div id="panels"></div>
+    </section>
+  </main>
+  <dialog id="history"><div class="row"><h3>Story history</h3><button id="close" aria-label="Close history" data-icon="close"></button></div><div id="entries"></div></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

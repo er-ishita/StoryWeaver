@@ -17,10 +17,9 @@ pytorch_model.bin.index.json
 *.gguf
 checkpoint-*/
 
-panel_adapter
-
-#story set for testing
+# Local experiment outputs
 results/
 
-dataset.csv
-dataset.json
+
+docs
+data

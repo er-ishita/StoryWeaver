@@ -21,9 +21,9 @@ build_user_prompt. That's the whole point of splitting these two phases:
 edit the prompt template anytime without regenerating data.
 
 Usage:
-    python generate_dataset.py --per-combo 120                # ~6*7*120 = 5040 rows
-    python generate_dataset.py --per-combo 120 --out moodweaver_dataset.csv
-    python generate_dataset.py --backend local --local-model Qwen/Qwen2.5-7B-Instruct
+    python -m src.legacy.generate_dataset --per-combo 120                # ~6*7*120 = 5040 rows
+    python -m src.legacy.generate_dataset --per-combo 120 --out moodweaver_dataset.csv
+    python -m src.legacy.generate_dataset --backend local --local-model Qwen/Qwen2.5-7B-Instruct
 
 Requires story_generation.py beside this file, and:
     pip install -r requirements.txt
@@ -44,7 +44,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 try:
     from dotenv import load_dotenv
@@ -52,7 +51,7 @@ try:
 except Exception:
     pass
 
-from story_quality import Novelty, load_corpus, validate, visuals
+from ..story_quality import Novelty, load_corpus, validate, visuals
 
 COLUMNS = [
     "id", "primary_emotion", "confidence", "secondary_emotions", "somatic_markers",
@@ -84,7 +83,7 @@ def list_models():
 
 def gemini_generate(system, user, model_name):
     from google.genai.errors import APIError
-    from story_generation import gemini
+    from .story_generation import gemini
     try:
         return gemini(system, user, model_name)
     except APIError as error:
@@ -206,10 +205,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             print("  (none returned — check GEMINI_API_KEY)")
         return 0
 
-    if not os.path.exists("story_generation.py"):
-        print("ERROR: story_generation.py must be beside this script.", file=sys.stderr)
-        return 2
-    import story_generation as s2  # your exact prompts + schema + arcs
+    from . import story_generation as s2
 
     teacher_local = None
     if args.backend == "local":
@@ -231,7 +227,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 index.remember(dict(panels=json.loads(row['panels']), recurring_motif=row['recurring_motif']), row['id'])
     fh, writer = open_csv_writer(args.out)
     if args.include_seed:
-        for path in sorted(Path(__file__).with_name('examples').glob('radio_*.json')):
+        for path in sorted((Path(__file__).resolve().parents[2] / 'results' / 'examples').glob('radio_*.json')):
             example = json.loads(path.read_text(encoding='utf-8'))
             if path.stem in index.names or validate(example, 5):
                 continue
